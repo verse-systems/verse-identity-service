@@ -1,0 +1,17 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: verse-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: verse-identity-service
+      MYSQL_USER: verse-systems
+      MYSQL_PASSWORD: verse-systems
+    ports:
+      - "3302:3306"
+    volumes:
+      - verse-mysql-data:/var/lib/mysql
+
+volumes:
+  verse-mysql-data:

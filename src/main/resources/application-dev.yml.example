@@ -1,0 +1,26 @@
+# LOCAL DEVELOPMENT ONLY — fill in your values, never commit real credentials
+spring:
+  config:
+    activate:
+      on-profile: dev
+
+  datasource:
+    url: jdbc:mysql://localhost:3302/verse_identity_service?createDatabaseIfNotExist=true&serverTimezone=UTC
+    username: CHANGE_ME
+    password: CHANGE_ME
+
+  jpa:
+    show-sql: true
+    properties:
+      org.hibernate.dialect: org.hibernate.dialect.MySQLDialect
+
+  security:
+    oauth2:
+      authorizationserver:
+        issuer-uri: http://localhost:8081
+
+logging:
+  level:
+    com.verse_systems: DEBUG
+    org.hibernate.SQL: DEBUG
+    liquibase: DEBUG
