@@ -6,8 +6,8 @@
                       http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
 
     <includeAll path="migrations/create/" relativeToChangelogFile="true"/>
-    <includeAll path="migrations/alter/"  relativeToChangelogFile="true"/>
-    <includeAll path="migrations/update/" relativeToChangelogFile="true"/>
-    <includeAll path="migrations/delete/" relativeToChangelogFile="true"/>
+    <includeAll path="migrations/alter/"  relativeToChangelogFile="true" errorIfMissingOrEmpty="false"/>
+    <includeAll path="migrations/update/" relativeToChangelogFile="true" errorIfMissingOrEmpty="false"/>
+    <includeAll path="migrations/delete/" relativeToChangelogFile="true" errorIfMissingOrEmpty="false"/>
 
 </databaseChangeLog>

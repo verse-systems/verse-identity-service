@@ -1,17 +1,22 @@
 services:
   mysql:
     image: mysql:8.4
-    container_name: verse-mysql
+    container_name: verse-identity-mysql
     restart: unless-stopped
     environment:
       MYSQL_ROOT_PASSWORD: root
-      MYSQL_DATABASE: verse-identity-service
-      MYSQL_USER: verse-systems
-      MYSQL_PASSWORD: verse-systems
+      MYSQL_DATABASE: verse_identity_service
+      MYSQL_USER: verse
+      MYSQL_PASSWORD: verse
     ports:
-      - "3302:3306"
+      - "3312:3306"
     volumes:
-      - verse-mysql-data:/var/lib/mysql
+      - verse-identity-mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-proot"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
 volumes:
-  verse-mysql-data:
+  verse-identity-mysql-data:

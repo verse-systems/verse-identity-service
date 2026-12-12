@@ -8,6 +8,8 @@ spring:
     open-in-view: false
     properties:
       jakarta.persistence.query.timeout: 5000
+      hibernate.type.preferred_uuid_jdbc_type: CHAR
+      hibernate.type.preferred_boolean_jdbc_type: TINYINT
 
   liquibase:
     change-log: classpath:db/changelog/db.changelog-master.xml
